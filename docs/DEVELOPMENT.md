@@ -6,7 +6,7 @@
 
 - 当前源码版本：`0.4.8-alpha.1`。
 - 支持 DSH `>=0.2.3-alpha.3 <0.3.0`（验收基线 `0.2.3-alpha.3`）；`package.json` 的 engines 与 DSH peers 使用同一范围。
-- Node.js：`^24.22.3 || >=26.13.1`；Cordis `~4.2.0-alpha.2`、Schemastery `~3.20.0-alpha.2`。
+- Node.js：`^24.22.3 || >=26.13.1`；Cordis `~4.2.0`、Schemastery `~3.20.0`。
 - 宿主与浏览器源码使用严格 TypeScript；宿主构建为 `lib/` 下的 ESM、`.d.ts` 与 source map，浏览器由 esbuild 打包为宿主 ModuleLoader closure。
 - 在本仓库运行 `npm run typecheck` / `build` / `test`；`pretest` 自动构建，测试读取生成的 `lib/`，`prepare` 支持源码安装。冒烟前先构建。
 

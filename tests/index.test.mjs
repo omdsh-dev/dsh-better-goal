@@ -304,7 +304,7 @@ nativeTest('isolated real profile switches both backends and preserves the same 
   await writeFile(manifestPath, JSON.stringify(manifest))
   const patchPath = join(profile, 'cordis.patch.yml')
   const overlay = A.loadOverlayPatches('native-test', join(hostPeerRoot, 'dsh-web-app/presets/standard.patch.yml'))
-  // 0.3.0-alpha.1's standard preset adds tool-cordis, which needs cordisInspect; the headless harness has no such service.
+  // 0.3.0-rc.1's standard preset adds tool-cordis, which needs cordisInspect; the headless harness has no such service.
   for (const entry of overlay) for (const row of entry.insert ?? []) {
     if (row.id === 'preset-standard') row.config.plugins = row.config.plugins.filter((plugin) => plugin.id !== 'tool-cordis')
   }
