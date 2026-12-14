@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-better-goal 跨轮自动推进闭环</title>
+  <desc id="desc">展示目标从创建、执行、等待边界守卫到自动续跑或人类暂停/完成的完整闭环。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#444C56"/></marker>
+    <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#58B4E8"/></marker>
+    <marker id="arrGoal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#34D399"/></marker>
+    <marker id="arrSub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/></marker>
+    <marker id="arrPtc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1279" height="519" rx="16" fill="#0D1117" stroke="#2D333B" stroke-width="1"/>
+  <text x="48" y="44" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="700" fill="#34D399" text-anchor="start" dominant-baseline="central" letter-spacing="1.1">GOAL CONTINUATION LOOP</text>
+  <text x="48" y="76" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="28" font-weight="700" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">一次目标如何跨轮推进：自动续跑，但不盲目空转</text>
+  <text x="48" y="108" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">目标持久化在会话日志里，在安静边界自动衔接下一轮，遇到后台任务或人类介入会主动让步</text>
+  <rect x="48" y="166" width="250" height="170" rx="12" fill="#161B22" stroke="#1E5242" stroke-width="1"/>
+  <rect x="66" y="184" width="86" height="24" rx="12" fill="#102A22" stroke="#1E5242" stroke-width="1"/>
+  <text x="109" y="196" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#34D399" text-anchor="middle" dominant-baseline="central">① 创建</text>
+  <text x="66" y="232" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">下达清晰目标</text>
+  <text x="66" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="400" fill="#34D399" text-anchor="start" dominant-baseline="central">/goal &lt;目标与验收标准&gt;</text>
+  <text x="66" y="294" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">或模型调用 goal set</text>
+  <text x="66" y="316" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">立即激活，轮数从 0 开始</text>
+  <line x1="298" y1="251" x2="342" y2="251" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrGoal)"/>
+  <rect x="348" y="166" width="250" height="170" rx="12" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <rect x="366" y="184" width="86" height="24" rx="12" fill="#1C2128" stroke="#2D333B" stroke-width="1"/>
+  <text x="409" y="196" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#F0F6FC" text-anchor="middle" dominant-baseline="central">② 推进</text>
+  <text x="366" y="232" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">执行当前轮工作</text>
+  <text x="366" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">改代码、跑测试、查日志</text>
+  <text x="366" y="290" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">派发子代理或后台 job</text>
+  <text x="366" y="316" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">本轮输出完整进展证据</text>
+  <line x1="598" y1="251" x2="642" y2="251" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrGoal)"/>
+  <rect x="648" y="166" width="286" height="170" rx="12" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <rect x="666" y="184" width="128" height="24" rx="12" fill="#2A200E" stroke="#574118" stroke-width="1"/>
+  <text x="730" y="196" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#FBBF24" text-anchor="middle" dominant-baseline="central">③ 安静边界守卫</text>
+  <text x="666" y="232" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">先等待，再决定续跑</text>
+  <text x="666" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">• 先等运行中的子代理结束</text>
+  <text x="666" y="290" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">• 等后台 job（默认上限 40 分钟）</text>
+  <text x="666" y="316" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">• 轮次 &lt; 120s 时附带防空转提示</text>
+  <line x1="934" y1="251" x2="978" y2="251" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrGoal)"/>
+  <rect x="984" y="166" width="248" height="170" rx="12" fill="#161B22" stroke="#1E5242" stroke-width="1"/>
+  <rect x="1002" y="184" width="104" height="24" rx="12" fill="#102A22" stroke="#1E5242" stroke-width="1"/>
+  <text x="1054" y="196" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#34D399" text-anchor="middle" dominant-baseline="central">④ 自动续跑</text>
+  <text x="1002" y="232" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">自动排入下一轮</text>
+  <text x="1002" y="264" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">不在 plan mode 抢跑</text>
+  <text x="1002" y="290" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">不与人工排队消息冲突</text>
+  <text x="1002" y="316" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#34D399" text-anchor="start" dominant-baseline="central">未达轮数上限则循环 ②→④</text>
+  <path d="M1108 336 V374 H473 V342" fill="none" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrGoal)"/>
+  <rect x="700" y="361" width="184" height="26" rx="13" fill="#102A22" stroke="#1E5242" stroke-width="1"/>
+  <text x="792" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#34D399" text-anchor="middle" dominant-baseline="central">目标未完成，自动进入下一轮</text>
+  <rect x="48" y="412" width="376" height="76" rx="10" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <text x="68" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">随时刹车与改向（人类控制）</text>
+  <text x="68" y="464" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">/goal pause · edit · resume · fail · clear</text>
+  <rect x="452" y="412" width="376" height="76" rx="10" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <text x="472" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">遇到需要拍板的问题</text>
+  <text x="472" y="464" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">模型调用 goal pause 停下说明，绝不瞎猜</text>
+  <rect x="856" y="412" width="376" height="76" rx="10" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <text x="876" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">重启 / 重开 / Fork 安全恢复</text>
+  <text x="876" y="464" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">从会话日志恢复进度，需显式 resume 才继续</text>
+</svg>
