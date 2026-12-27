@@ -1634,7 +1634,7 @@ function GoalConfigEntry(props: ConfigProps) {
 // ── Plugin body ────────────────────────────────────────────────────────
 
 /** Services this client half consumes. */
-const inject = ['slots', 'sessions', 'remote', 'remote.goals', 'locale']
+const inject = ['slots', 'sessions', 'remote', 'remote:goals', 'locale']
 
 /** Register the GoalBar dock and the row configuration page. */
 function apply(ctx: GoalContext) {

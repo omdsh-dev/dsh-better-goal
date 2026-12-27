@@ -20,7 +20,7 @@ const apolloName = apolloRoot ? JSON.parse(await readFile(join(apolloRoot, 'pack
 const home = await mkdtemp(join(tmpdir(), 'dsh-better-goal-smoke-'))
 process.env.DSH_HOME = home
 process.env.DSH_TELEMETRY_DISABLED = '1'
-assert.equal(JSON.parse(await readFile(join(dsh, 'package.json'), 'utf8')).version, '0.3.0-rc.1', 'smoke requires the exact supported host')
+assert.match(JSON.parse(await readFile(join(dsh, 'package.json'), 'utf8')).version, /^0\.4\.0(?:-|$)/, 'smoke requires a 0.4.0 host')
 const hostRequire = createRequire(join(dsh, 'package.json'))
 // npm installs the host's runtime peers under dsh/node_modules; pnpm may hoist
 // them beside dsh. Resolve the real directory instead of assuming one layout.
@@ -67,7 +67,7 @@ if (mode !== 'standalone') {
     const dest = join(modules, name)
     await mkdir(dest, { recursive: true })
     const sibling = JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))
-    assert.equal(sibling.engines.dsh, '>=0.3.0-rc.1 <0.4.0', `${name} must target the supported host range`)
+    assert.equal(sibling.engines.dsh, '>=0.4.0-rc.1 <0.5.0', `${name} must target the supported host range`)
     for (const file of ['package.json', ...sibling.files]) {
       await cp(join(target, file), join(dest, file), { recursive: true })
     }
@@ -108,7 +108,10 @@ async function boot() {
   const goalLayer = profile.layers.find((layer) => layer.packageName === 'dsh-better-goal')
   if (goalLayer) assert.equal(goalLayer.packageDir, plugin, 'bundle resolves to the staged goal package')
   if (apolloRoot) assert.equal(profile.layers.find((layer) => layer.packageName === apolloName).packageDir, join(modules, apolloName))
-  assert.equal(JSON.parse(await readFile(join(plugin, 'package.json'), 'utf8')).version, '0.4.7-alpha.1')
+  assert.equal(
+    JSON.parse(await readFile(join(plugin, 'package.json'), 'utf8')).version,
+    JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version,
+  )
   const booted = await runProfile({ profile: 'it', resolvedProfile: { profile, installAnchor: packageFile }, patchFiles: [], args: [], environment: A.loadLayeredEnv('dsh') })
   assert.equal((await booted.ctx.loader.import('dsh-better-goal')).apply.toString(), (await import('../lib/index.js')).apply.toString(), 'runtime uses the staged goal implementation')
   return booted

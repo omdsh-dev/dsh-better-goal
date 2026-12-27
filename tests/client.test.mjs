@@ -273,7 +273,7 @@ async function chooseOption(renderer, trigger, label) {
 test('closure id, injected services, dictionaries, and every slot registration', () => {
   const setup = install()
   assert.equal(setup.entry.id, ENTRY_ID)
-  assert.deepEqual(setup.exports.inject, ['slots', 'sessions', 'remote', 'remote.goals', 'locale'])
+  assert.deepEqual(setup.exports.inject, ['slots', 'sessions', 'remote', 'remote:goals', 'locale'])
   assert.deepEqual(setup.slots.injected, ['conversation.input.dock', 'plugins.row.config'])
   assert.equal(setup.dictionaries.length, 1)
   assert.equal(setup.dictionaries[0].ns, 'better-goal')
